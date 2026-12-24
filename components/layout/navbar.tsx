@@ -23,6 +23,7 @@ import {
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { businessInfo } from "@/data/business";
 import { tourCategories } from "@/data/tours";
+import { groupTripPage, tripTypes } from "@/data/trip-types";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   "south-india": <Mountain className="h-4 w-4 text-emerald-600" />,
@@ -41,6 +42,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toursDropdownOpen, setToursDropdownOpen] = useState(false);
+  const [tripDropdownOpen, setTripDropdownOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -57,7 +59,13 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
     setToursDropdownOpen(false);
+    setTripDropdownOpen(false);
   }
+
+  const tripLinks = [
+    ...tripTypes.map((t) => ({ href: `/trips/${t.slug}`, name: t.name, text: t.menuText })),
+    { href: groupTripPage.href, name: groupTripPage.name, text: groupTripPage.menuText },
+  ];
 
   const whatsappUrl = `https://wa.me/${businessInfo.whatsappNumber}?text=${encodeURIComponent(
     businessInfo.defaultWhatsAppMessage
@@ -111,7 +119,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           <BrandLogo variant="header" />
 
           {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden xl:flex items-center gap-7">
             <Link
               href="/"
               className={`text-sm font-semibold transition-colors ${
@@ -179,6 +187,42 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
               </AnimatePresence>
             </div>
 
+            {/* Trip Types Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setTripDropdownOpen(true)}
+              onMouseLeave={() => setTripDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setTripDropdownOpen(!tripDropdownOpen)}
+                className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-[#E61E6E] py-2 transition-colors cursor-pointer"
+                aria-expanded={tripDropdownOpen}
+              >
+                <span>Trip Types</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    tripDropdownOpen ? "rotate-180 text-[#E61E6E]" : ""
+                  }`}
+                />
+              </button>
+
+              {tripDropdownOpen && (
+                <div className="absolute top-full left-0 w-72 p-3 rounded-2xl bg-white shadow-2xl border border-slate-200 z-50 grid gap-1">
+                  {tripLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setTripDropdownOpen(false)}
+                      className="block p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                    >
+                      <span className="block text-xs font-bold text-slate-900">{link.name}</span>
+                      <span className="block text-[11px] text-slate-500 mt-0.5">{link.text}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Private Cabs Available */}
             <Link
@@ -223,7 +267,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             <a
               href={`tel:+${businessInfo.phoneClean}`}
               className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all border border-slate-200"
@@ -242,7 +286,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -271,7 +315,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden"
+            className="xl:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden"
           >
             <div className="px-5 py-6 space-y-4">
               <div className="grid gap-2 border-b border-slate-100 pb-4">
@@ -287,6 +331,20 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
                 >
                   All Tours
                 </Link>
+
+                <p className="px-3 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">Trip Types</p>
+                <div className="grid grid-cols-2 gap-1">
+                  {tripLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="px-3 py-2.5 rounded-xl text-sm font-bold text-slate-900 bg-slate-50"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
 
                 <Link
                   href="/#transport"
