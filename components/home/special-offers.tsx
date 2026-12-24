@@ -64,7 +64,7 @@ export function SpecialOffers({ onOpenEnquiry }: SpecialOffersProps) {
                 </span>
                 <span className="flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
                   <Clock className="h-3 w-3" />
-                  All 2026 Departures
+                  All Departures
                 </span>
               </div>
 

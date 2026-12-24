@@ -83,7 +83,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             <span className="text-white/20">•</span>
             <span className="text-amber-400 font-semibold flex items-center gap-1">
               <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-              <span>4.8★ Google Verified Tour Operator</span>
+              <span>Rated 4.8★ on Google</span>
             </span>
           </div>
 
