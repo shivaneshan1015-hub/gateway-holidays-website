@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { MessageCircle, Phone, Sparkles } from "lucide-react";
 import { businessInfo } from "@/data/business";
 

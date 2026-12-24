@@ -6,7 +6,6 @@ import {
   MessageCircle,
   X,
   Send,
-  Sparkles,
   CheckCheck,
   ShieldCheck,
   ChevronRight,

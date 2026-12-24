@@ -12,7 +12,6 @@ import {
   Sparkles,
   Plane,
   ArrowRight,
-  ChevronRight,
 } from "lucide-react";
 import { tourCategories, tourPackages } from "@/data/tours";
 import { SectionHeading } from "@/components/ui/section-heading";

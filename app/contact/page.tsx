@@ -2,7 +2,6 @@
 
 import { trackLead } from "@/lib/analytics";
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import {
   MapPin,
   Phone,
@@ -10,9 +9,7 @@ import {
   Clock,
   MessageCircle,
   ExternalLink,
-  ShieldCheck,
   Send,
-  Star,
   CheckCircle2,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
@@ -20,7 +17,6 @@ import { Footer } from "@/components/layout/footer";
 import { StickyMobileCTA } from "@/components/ui/sticky-mobile-cta";
 import { EnquiryModal } from "@/components/tours/enquiry-modal";
 import { businessInfo } from "@/data/business";
-import { SectionHeading } from "@/components/ui/section-heading";
 
 export default function ContactPage() {
   const [modalOpen, setModalOpen] = useState(false);

@@ -1,14 +1,10 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
 import {
   Car,
   ShieldCheck,
-  CheckCircle2,
   MapPin,
   Clock,
-  Sparkles,
   PhoneCall,
   UserCheck,
 } from "lucide-react";

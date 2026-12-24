@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -231,7 +231,7 @@ export function BlogClient({ post, relatedPosts, relatedTours }: BlogClientProps
 
             {/* Editorial Chapter Sections */}
             <div className="space-y-16 pt-4">
-              {post.sections.map((section, idx) => (
+              {post.sections.map((section) => (
                 <article
                   key={section.id}
                   id={section.id}
@@ -403,7 +403,7 @@ export function BlogClient({ post, relatedPosts, relatedTours }: BlogClientProps
                   <span>Table of Contents</span>
                 </h4>
                 <nav className="space-y-1.5 text-xs">
-                  {post.sections.map((sec, sIdx) => (
+                  {post.sections.map((sec) => (
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}

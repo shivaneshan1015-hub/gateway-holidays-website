@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -9,13 +8,11 @@ import {
   HeartHandshake,
   Car,
   MapPin,
-  Clock,
   Sparkles,
   CheckCircle2,
   Phone,
   ArrowRight,
   Building2,
-  Users,
 } from "lucide-react";
 import { businessInfo } from "@/data/business";
 import { SectionHeading } from "@/components/ui/section-heading";

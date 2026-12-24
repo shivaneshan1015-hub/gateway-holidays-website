@@ -1,4 +1,3 @@
-import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPostBySlug, getRelatedBlogPosts } from "@/data/blogs";

@@ -1,28 +1,5 @@
-import React from "react";
 import { notFound } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
 import { Metadata } from "next";
-import {
-  Clock,
-  MapPin,
-  Car,
-  CheckCircle2,
-  XCircle,
-  Calendar,
-  MessageCircle,
-  Sparkles,
-  ShieldCheck,
-  Send,
-  Building,
-  ChevronRight,
-  ArrowRight,
-  Share2,
-  Compass,
-} from "lucide-react";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { StickyMobileCTA } from "@/components/ui/sticky-mobile-cta";
 import { getTourBySlug, getRelatedTours, tourPackages } from "@/data/tours";
 import { IndividualTourClient } from "./tour-client";
 
