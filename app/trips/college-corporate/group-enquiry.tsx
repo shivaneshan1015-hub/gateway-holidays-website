@@ -148,7 +148,7 @@ export function GroupEnquiry() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="sm:col-span-2 py-3.5 rounded-xl bg-slate-900 hover:bg-[#F25C05] disabled:opacity-60 text-white text-sm font-bold cursor-pointer"
+              className="sm:col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-[#E61E6E] via-[#F25C05] to-[#F59E0B] hover:opacity-90 disabled:opacity-60 text-white text-sm font-bold cursor-pointer"
             >
               {status === "sending" ? "Sending..." : "Send group enquiry"}
             </button>

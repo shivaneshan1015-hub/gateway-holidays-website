@@ -12,6 +12,8 @@ import { TransportBanner } from "@/components/home/transport-banner";
 import { AboutUs } from "@/components/home/about-us";
 import { GoogleReviews } from "@/components/home/google-reviews";
 import { WhyUs3D } from "@/components/home/why-us-3d";
+import { TripTypes } from "@/components/home/trip-types";
+import { TripPhotos } from "@/components/home/trip-photos";
 import { EnquiryModal } from "@/components/tours/enquiry-modal";
 
 export default function HomePage() {
@@ -87,6 +89,8 @@ export default function HomePage() {
         {/* 2. 6 Curated Travel Themes (Includes Adventure & Trekking) */}
         <JourneyThemes3D />
 
+        <TripTypes />
+
         {/* 3. Featured Curated Itineraries (Zero Rates Policy) */}
         <CuratedTours onOpenEnquiry={handleOpenEnquiry} />
 
@@ -101,6 +105,8 @@ export default function HomePage() {
 
         {/* 7. Google Maps Verified Testimonials (Anna Nagar Madurai 4.8★) */}
         <GoogleReviews />
+
+        <TripPhotos />
 
         {/* 8. Why Choose Us — 4 Pillars of Trust */}
         <WhyUs3D />

@@ -3,6 +3,8 @@ import { tourPackages, TourPackage } from "@/data/tours";
 export interface TripType {
   slug: string;
   name: string;
+  /** Short name used on filter buttons. */
+  label: string;
   menuText: string;
   heading: string;
   intro: string;
@@ -17,6 +19,7 @@ export const tripTypes: TripType[] = [
   {
     slug: "family",
     name: "Family Trips",
+    label: "Family",
     menuText: "Holidays for parents, children and elders",
     heading: "Family tour packages from Madurai",
     intro: "Pick a trip your family likes and we will plan the days around you.",
@@ -27,6 +30,7 @@ export const tripTypes: TripType[] = [
   {
     slug: "honeymoon",
     name: "Honeymoon Trips",
+    label: "Honeymoon",
     menuText: "Trips for newly married couples",
     heading: "Honeymoon packages from Madurai",
     intro: "Trips for two. Tell us your dates and what you both enjoy.",
@@ -37,11 +41,34 @@ export const tripTypes: TripType[] = [
   {
     slug: "pilgrimage",
     name: "Pilgrimage Tours",
+    label: "Pilgrimage",
     menuText: "Temple and pilgrimage trips",
     heading: "Pilgrimage tour packages from Madurai",
     intro: "Temple and pilgrimage trips, planned around your darshan and travel days.",
     metaTitle: "Pilgrimage Tour Packages from Madurai | Gateway Holidays",
     theme: "Pilgrimage",
+    extraSlugs: [],
+  },
+  {
+    slug: "adventure",
+    name: "Adventure Trips",
+    label: "Adventure",
+    menuText: "Treks, safaris and theme parks",
+    heading: "Adventure tour packages from Madurai",
+    intro: "Treks, jeep safaris and theme park trips, planned around your group.",
+    metaTitle: "Adventure Tour Packages from Madurai | Gateway Holidays",
+    theme: "Adventure",
+    extraSlugs: [],
+  },
+  {
+    slug: "luxury",
+    name: "Luxury Trips",
+    label: "Luxury",
+    menuText: "Holidays abroad, such as Bali and Singapore",
+    heading: "Luxury holiday packages from Madurai",
+    intro: "Holidays abroad, planned around your dates.",
+    metaTitle: "Luxury Holiday Packages from Madurai | Gateway Holidays",
+    theme: "Luxury",
     extraSlugs: [],
   },
 ];

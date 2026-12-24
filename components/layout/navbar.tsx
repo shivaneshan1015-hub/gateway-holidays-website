@@ -119,7 +119,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           <BrandLogo variant="header" />
 
           {/* Desktop Nav Items */}
-          <nav className="hidden xl:flex items-center gap-7">
+          <nav className="hidden xl:flex items-center gap-5 whitespace-nowrap">
             <Link
               href="/"
               className={`text-sm font-semibold transition-colors ${
@@ -241,6 +241,15 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
               About Us
             </Link>
 
+            <Link
+              href="/gallery"
+              className={`text-sm font-semibold transition-colors ${
+                pathname === "/gallery" ? "text-[#E61E6E] font-bold" : "text-slate-700 hover:text-[#E61E6E]"
+              }`}
+            >
+              Gallery
+            </Link>
+
             {/* Blog */}
             <Link
               href="/blog"
@@ -270,7 +279,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           <div className="hidden xl:flex items-center gap-3">
             <a
               href={`tel:+${businessInfo.phoneClean}`}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all border border-slate-200"
+              className="hidden 2xl:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all border border-slate-200"
             >
               <Phone className="h-3.5 w-3.5 text-[#E61E6E]" />
               <span>{businessInfo.phonePrimary}</span>
@@ -357,6 +366,13 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
                   className="px-3 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 flex items-center gap-2"
                 >
                   <Sparkles className="h-4 w-4 text-[#F25C05]" /> About Us
+                </Link>
+                <Link
+                  href="/gallery"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50"
+                >
+                  Trip Photos
                 </Link>
                 <Link
                   href="/blog"

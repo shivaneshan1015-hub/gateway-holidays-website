@@ -58,7 +58,7 @@ export function TripList({ heading, intro, tours }: { heading: string; intro: st
                   <button
                     type="button"
                     onClick={() => setQuoteFor(tour.title)}
-                    className="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-[#F25C05] text-white text-xs font-bold cursor-pointer"
+                    className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#E61E6E] via-[#F25C05] to-[#F59E0B] hover:opacity-90 text-white text-xs font-bold cursor-pointer"
                   >
                     Get Quote
                   </button>
