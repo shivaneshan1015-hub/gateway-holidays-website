@@ -16,7 +16,6 @@ import {
   Compass,
   Palmtree,
   Plane,
-  Car,
   Star,
   MapPin,
 } from "lucide-react";
@@ -120,15 +119,6 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
 
           {/* Desktop Nav Items */}
           <nav className="hidden xl:flex items-center gap-5 whitespace-nowrap">
-            <Link
-              href="/"
-              className={`text-sm font-semibold transition-colors ${
-                pathname === "/" ? "text-[#E61E6E] font-bold" : "text-slate-700 hover:text-[#E61E6E]"
-              }`}
-            >
-              Home
-            </Link>
-
             {/* Tours Dropdown */}
             <div
               className="relative"
@@ -223,15 +213,6 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
                 </div>
               )}
             </div>
-
-            {/* Private Cabs Available */}
-            <Link
-              href="/#transport"
-              className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors"
-            >
-              <Car className="h-4 w-4 text-emerald-600" />
-              <span>Private Cabs</span>
-            </Link>
 
             {/* About Us */}
             <Link
@@ -329,12 +310,6 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             <div className="px-5 py-6 space-y-4">
               <div className="grid gap-2 border-b border-slate-100 pb-4">
                 <Link
-                  href="/"
-                  className="px-3 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50"
-                >
-                  Home
-                </Link>
-                <Link
                   href="/tours"
                   className="px-3 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50"
                 >
@@ -355,12 +330,6 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
                   ))}
                 </div>
 
-                <Link
-                  href="/#transport"
-                  className="px-3 py-2 rounded-xl text-sm font-bold text-emerald-700 hover:bg-emerald-50 flex items-center gap-2"
-                >
-                  <Car className="h-4 w-4 text-emerald-600" /> Private Cab Available
-                </Link>
                 <Link
                   href="/#about"
                   className="px-3 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 flex items-center gap-2"
