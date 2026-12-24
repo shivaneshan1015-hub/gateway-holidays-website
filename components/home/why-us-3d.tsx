@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { motion } from "framer-motion";
 import {
   Compass,
@@ -8,9 +7,6 @@ import {
   Headphones,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
-  MapPin,
-  HeartHandshake,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 

@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Clock,
   MapPin,
@@ -17,10 +16,8 @@ import {
   Send,
   Building,
   ChevronRight,
-  ArrowRight,
   Compass,
   PhoneCall,
-  UserCheck,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { getImageCredit } from "@/data/image-credits";

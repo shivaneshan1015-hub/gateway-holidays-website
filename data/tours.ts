@@ -5743,10 +5743,6 @@ export function getTourBySlug(slug: string): TourPackage | undefined {
   return tourPackages.find((t) => t.slug === slug);
 }
 
-export function getToursByCategory(category: TourCategory): TourPackage[] {
-  return tourPackages.filter((t) => t.category === category);
-}
-
 export function getRelatedTours(currentSlug: string): TourPackage[] {
   const current = getTourBySlug(currentSlug);
   if (!current) return tourPackages.slice(0, 3);

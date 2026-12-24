@@ -1,4 +1,3 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,9 +7,7 @@ import {
   Clock,
   ArrowRight,
   Sparkles,
-  MapPin,
   CheckCircle2,
-  Compass,
 } from "lucide-react";
 import { blogPosts } from "@/data/blogs";
 import { SectionHeading } from "@/components/ui/section-heading";

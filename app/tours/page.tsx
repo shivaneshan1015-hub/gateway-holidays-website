@@ -1,21 +1,16 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, Suspense } from "react";
+import { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-  Compass,
   Clock,
   MapPin,
   Car,
   Search,
   Sparkles,
-  Mountain,
-  Landmark,
-  Palmtree,
-  Plane,
   ChevronRight,
   Send,
   CheckCircle2,
@@ -26,7 +21,6 @@ import { Footer } from "@/components/layout/footer";
 import { StickyMobileCTA } from "@/components/ui/sticky-mobile-cta";
 import { EnquiryModal } from "@/components/tours/enquiry-modal";
 import { tourPackages, tourCategories, TourCategory } from "@/data/tours";
-import { SectionHeading } from "@/components/ui/section-heading";
 
 // Reads ?category= on the client only, so the full tour list is still
 // rendered into the HTML that search engines see.
@@ -136,7 +130,6 @@ function ToursContent() {
 
             {tourCategories.map((cat) => {
               const count = tourPackages.filter((t) => t.category === cat.id).length;
-              const isAdventure = cat.id === "adventure-trekking";
 
               return (
                 <button

@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import { tourPackages } from "@/data/tours";
-import { businessInfo } from "@/data/business";
 
 export const metadata: Metadata = {
   title: { absolute: "Tour Packages from Madurai | Gateway Holidays" },

@@ -1,19 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
-  Calendar,
   Clock,
   MapPin,
   Car,
   CheckCircle2,
   ChevronRight,
-  Sparkles,
   Send,
-  Compass,
 } from "lucide-react";
 import { tourPackages, TourCategory } from "@/data/tours";
 import { SectionHeading } from "@/components/ui/section-heading";

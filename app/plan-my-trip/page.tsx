@@ -6,9 +6,6 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Compass,
-  Calendar,
-  Users,
-  Building,
   Car,
   Send,
   MessageCircle,
@@ -20,9 +17,6 @@ import {
   Landmark,
   Palmtree,
   Plane,
-  ShieldCheck,
-  MapPin,
-  ChevronRight,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
