@@ -21,6 +21,7 @@ import { Footer } from "@/components/layout/footer";
 import { StickyMobileCTA } from "@/components/ui/sticky-mobile-cta";
 import { EnquiryModal } from "@/components/tours/enquiry-modal";
 import { tourPackages, tourCategories, TourCategory } from "@/data/tours";
+import { getToursForTripType, groupTripPage, tripTypes } from "@/data/trip-types";
 
 // Reads ?category= on the client only, so the full tour list is still
 // rendered into the HTML that search engines see.
@@ -41,11 +42,14 @@ function ToursContent() {
 
 
   const filteredTours = useMemo(() => {
+    // Same lists as the Trip Types menu
+    const type = tripTypes.find((t) => t.slug === selectedTheme);
+    const themeSlugs = new Set(type ? getToursForTripType(type).map((t) => t.slug) : []);
     return tourPackages.filter((tour) => {
       const matchesCategory =
         selectedCategory === "all" || tour.category === selectedCategory;
       const matchesTheme =
-        selectedTheme === "all" || tour.theme.toLowerCase() === selectedTheme.toLowerCase();
+        selectedTheme === "all" || themeSlugs.has(tour.slug);
       const matchesSearch =
         !searchQuery ||
         tour.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -150,25 +154,30 @@ function ToursContent() {
 
           {/* Theme Quick Filter */}
           <div className="py-6 flex items-center justify-between flex-wrap gap-4 text-xs text-slate-600">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Filter className="h-4 w-4 text-[#F25C05]" />
               <span className="font-bold text-slate-800">Filter by Travel Style:</span>
               <div className="flex flex-wrap gap-1.5 ml-2">
-                {["all", "honeymoon", "family", "adventure", "pilgrimage", "luxury"].map(
-                  (theme) => (
-                    <button
-                      key={theme}
-                      onClick={() => setSelectedTheme(theme)}
-                      className={`px-3 py-1 rounded-lg capitalize text-xs cursor-pointer font-medium ${
-                        selectedTheme === theme
-                          ? "bg-slate-900 text-white font-bold"
-                          : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
-                      }`}
-                    >
-                      {theme}
-                    </button>
-                  )
-                )}
+                {[{ slug: "all", label: "All" }, ...tripTypes].map((type) => (
+                  <button
+                    key={type.slug}
+                    onClick={() => setSelectedTheme(type.slug)}
+                    aria-pressed={selectedTheme === type.slug}
+                    className={`px-3 py-1.5 rounded-lg text-xs cursor-pointer font-medium ${
+                      selectedTheme === type.slug
+                        ? "bg-gradient-to-r from-[#E61E6E] via-[#F25C05] to-[#F59E0B] text-white font-bold"
+                        : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
+                    }`}
+                  >
+                    {type.label}
+                  </button>
+                ))}
+                <Link
+                  href={groupTripPage.href}
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
+                >
+                  {groupTripPage.name}
+                </Link>
               </div>
             </div>
 
