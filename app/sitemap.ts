@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { tourPackages } from "@/data/tours";
 import { blogPosts } from "@/data/blogs";
+import { groupTripPage, tripTypes } from "@/data/trip-types";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://gatewayholidays.in";
@@ -46,6 +47,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const tripRoutes: MetadataRoute.Sitemap = [
+    ...tripTypes.map((t) => `/trips/${t.slug}`),
+    groupTripPage.href,
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   // 2. Dynamic Tour Package Pages (56 packages)
   const tourRoutes: MetadataRoute.Sitemap = tourPackages.map((tour) => ({
     url: `${baseUrl}/tours/${tour.slug}`,
@@ -75,5 +86,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticRoutes, ...tourRoutes, ...blogRoutes];
+  return [...staticRoutes, ...tripRoutes, ...tourRoutes, ...blogRoutes];
 }
