@@ -17,6 +17,7 @@ import { Footer } from "@/components/layout/footer";
 import { StickyMobileCTA } from "@/components/ui/sticky-mobile-cta";
 import { EnquiryModal } from "@/components/tours/enquiry-modal";
 import { businessInfo } from "@/data/business";
+import { EnquiryError } from "@/components/ui/enquiry-error";
 
 export default function ContactPage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -28,14 +29,28 @@ export default function ContactPage() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const handleWhatsAppSend = () => {
+    const text = `*New Contact Message — Gateway Holidays*
+━━━━━━━━━━━━━━━━━━━━
+*Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email || "Not specified"}
+*Message:* ${formData.message}
+━━━━━━━━━━━━━━━━━━━━`;
+    const url = `https://wa.me/${businessInfo.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone) return;
     setIsSubmitting(true);
+    setFailed(false);
 
     try {
-      await fetch("/api/enquiry", {
+      const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -46,23 +61,15 @@ export default function ContactPage() {
           specialRequests: formData.message,
         }),
       });
-    } catch (err) {
-      console.warn("[Contact CRM Sync Note]:", err);
-    } finally {
-      setIsSubmitting(false);
+      if (!response.ok) throw new Error(`Enquiry failed: ${response.status}`);
       setSubmitted(true);
       trackLead("contact");
+    } catch (err) {
+      console.warn("[Contact form]:", err);
+      setFailed(true);
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const text = `*New Contact Message — Gateway Holidays*
-━━━━━━━━━━━━━━━━━━━━
-*Name:* ${formData.name}
-*Phone:* ${formData.phone}
-*Email:* ${formData.email || "Not specified"}
-*Message:* ${formData.message}
-━━━━━━━━━━━━━━━━━━━━`;
-    const url = `https://wa.me/${businessInfo.whatsappNumber}?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank");
   };
 
   return (
@@ -206,8 +213,16 @@ export default function ContactPage() {
                     <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
                     <h4 className="text-xl font-bold text-slate-900">Thank You!</h4>
                     <p className="text-xs text-slate-600">
-                      Your message has been initiated via WhatsApp. Our team will assist you immediately.
+                      We have received your message and our team will get back to you.
                     </p>
+                    <button
+                      type="button"
+                      onClick={handleWhatsAppSend}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Also chat on WhatsApp
+                    </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
@@ -268,12 +283,15 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    {failed && <EnquiryError onWhatsApp={handleWhatsAppSend} />}
+
                     <button
                       type="submit"
-                      className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#E61E6E] via-[#F25C05] to-[#F59E0B] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      disabled={isSubmitting}
+                      className="disabled:opacity-70 w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#E61E6E] via-[#F25C05] to-[#F59E0B] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Send className="h-4 w-4" />
-                      <span>Send Enquiry Message</span>
+                      <span>{isSubmitting ? "Sending..." : "Send Enquiry Message"}</span>
                     </button>
                   </form>
                 )}

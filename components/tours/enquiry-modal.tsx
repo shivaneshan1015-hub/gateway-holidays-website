@@ -19,6 +19,7 @@ import {
 import { businessInfo } from "@/data/business";
 import { tourPackages } from "@/data/tours";
 import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
+import { EnquiryError } from "@/components/ui/enquiry-error";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -52,6 +53,7 @@ export function EnquiryModal({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   // Update destination if default prop changes
   const [prevDefaultTourSlug, setPrevDefaultTourSlug] = useState(defaultTourSlug);
@@ -104,6 +106,7 @@ _Please share a customized itinerary & quotation._`;
     if (!formData.name || !formData.phone) return;
 
     setIsSubmitting(true);
+    setFailed(false);
     try {
       const response = await fetch("/api/enquiry", {
         method: "POST",
@@ -115,10 +118,10 @@ _Please share a customized itinerary & quotation._`;
         setSubmitted(true);
         trackLead("tour_enquiry", formData.destination);
       } else {
-        handleWhatsAppSubmit();
+        setFailed(true);
       }
     } catch {
-      handleWhatsAppSubmit();
+      setFailed(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -374,6 +377,8 @@ _Please share a customized itinerary & quotation._`;
                       className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#F25C05] focus:bg-white"
                     />
                   </div>
+
+                  {failed && <EnquiryError onWhatsApp={handleWhatsAppSubmit} />}
 
                   {/* Action Buttons */}
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
