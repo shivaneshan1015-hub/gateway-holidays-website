@@ -23,6 +23,7 @@ import { Footer } from "@/components/layout/footer";
 import { StickyMobileCTA } from "@/components/ui/sticky-mobile-cta";
 import { EnquiryModal } from "@/components/tours/enquiry-modal";
 import { businessInfo } from "@/data/business";
+import { EnquiryError } from "@/components/ui/enquiry-error";
 
 export default function PlanMyTripPage() {
   const [step, setStep] = useState(1);
@@ -37,6 +38,7 @@ export default function PlanMyTripPage() {
   const [specialNotes, setSpecialNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const themes = [
     {
@@ -101,8 +103,9 @@ _Please send me a customized itinerary quotation._`;
     if (!guestName || !guestPhone) return;
 
     setIsSubmitting(true);
+    setFailed(false);
     try {
-      await fetch("/api/enquiry", {
+      const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -115,10 +118,12 @@ _Please send me a customized itinerary quotation._`;
           specialRequests: specialNotes,
         }),
       });
+      if (!response.ok) throw new Error(`Enquiry failed: ${response.status}`);
       setIsCompleted(true);
       trackLead("plan_my_trip");
-    } catch {
-      handleWhatsAppSend();
+    } catch (err) {
+      console.warn("[Plan my trip form]:", err);
+      setFailed(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -469,6 +474,8 @@ _Please send me a customized itinerary quotation._`;
                         />
                       </div>
 
+                      {failed && <EnquiryError onWhatsApp={handleWhatsAppSend} />}
+
                       <div className="pt-2 flex flex-col sm:flex-row gap-3">
                         <button
                           type="submit"
@@ -476,7 +483,7 @@ _Please send me a customized itinerary quotation._`;
                           className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#E61E6E] via-[#F25C05] to-[#F59E0B] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                         >
                           <Send className="h-4 w-4" />
-                          <span>Get Free Custom Quotation</span>
+                          <span>{isSubmitting ? "Sending..." : "Get Free Custom Quotation"}</span>
                         </button>
 
                         <button
