@@ -95,7 +95,7 @@ export function AboutUs({ onOpenEnquiry }: AboutUsProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div className="flex items-center gap-2.5 text-xs font-bold text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-100">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>Verified Google Tour Operator (4.8★)</span>
+                <span>Rated 4.8★ on Google</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs font-bold text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-100">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -149,7 +149,7 @@ export function AboutUs({ onOpenEnquiry }: AboutUsProps) {
                 </h4>
 
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Headquartered at Anna Nagar Main Road, Madurai, our team has organized hundreds of successful family holidays, honeymoon escapes, institutional retreats, and overseas tours.
+                  Headquartered at Anna Nagar Main Road, Madurai, our team plans family holidays, honeymoon trips, institutional retreats and overseas tours.
                 </p>
 
                 {/* Numbers Grid */}

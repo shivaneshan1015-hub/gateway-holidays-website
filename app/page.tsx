@@ -34,7 +34,7 @@ export default function HomePage() {
         name: "What tour and travel services does Gateway Holidays offer in Madurai?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Gateway Holidays is a verified tour operator based in Anna Nagar, Madurai, providing customized holiday packages, private AC cab rentals with professional drivers, temple pilgrimage circuits, Kerala hill station tours, and island/international getaways."
+          text: "Gateway Holidays is a tour operator based in Anna Nagar, Madurai, providing customized holiday packages, private AC cab rentals with professional drivers, temple pilgrimage circuits, Kerala hill station tours, and island/international getaways."
         }
       },
       {

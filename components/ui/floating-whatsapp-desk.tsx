@@ -133,9 +133,6 @@ export function FloatingWhatsAppDesk() {
                   <MapPin className="w-3 h-3 text-amber-300" />
                   Opp. Ambiga College, Madurai
                 </span>
-                <span className="font-semibold text-emerald-200">
-                  ⚡ 5 Min Response
-                </span>
               </div>
             </div>
 

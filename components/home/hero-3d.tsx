@@ -171,10 +171,6 @@ export function Hero3D({ onOpenEnquiry }: Hero3DProps) {
               </a>
             </div>
 
-            {/* Quick Helper Note */}
-            <p className="text-xs text-slate-500 pt-1">
-              💬 Average response time within 15 minutes • No automated bots
-            </p>
           </div>
 
           {/* Right Column: 3D Floating Showcase Card on Light Theme */}
